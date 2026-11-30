@@ -33,11 +33,19 @@
 
 ## 3. エディタ拡張の機能
 
+Unity Editor 上で `WaveGroupAnimator` をアタッチしたオブジェクトを選択すると、専用のカスタム Inspector が表示されます。
+
+![Unity Editor 全体画面](./images/editor_overview_inspector.png)
+*Unity Editor 全体画面（Hierarchy・Game・Scene・Inspector の `WaveGroupAnimator` 表示）*
+
 ### 3.1 Quick Teaching Presets & Group Object Management
 - **Quick Teaching Presets**: 授業でよく使う 4 パターン（`Wave Floor` / `Moving Stairs` / `Spinning Blades` / `Helix Wave`）をワンクリックで設定・生成します。
 - **Generate / Rebuild**: 現在の `LayoutMode`（`Grid` / `Line` / `Circle`）や `countX` / `countZ` / `spacing` に基づいて子オブジェクトを再生成します。
 - **Collect Children**: シーン上で手動配置した子オブジェクトをグループメンバーとして登録します。
 - **Clear**: 生成した子オブジェクトをすべて削除します。
+
+![Inspector 上部・調整項目](./images/inspector_parameters.png)
+*Inspector 上部：`Quick Teaching Presets`、`Group Object Management`、および各種パラメータ設定*
 
 ### 3.2 Phase & Trajectory Mini Viewer（簡易ビューア）
 Inspector 下部に、各メンバーの位置・位相ズレ・回転方向をリアルタイムでプレビューできる簡易ビューアを搭載しています。
@@ -45,6 +53,35 @@ Inspector 下部に、各メンバーの位置・位相ズレ・回転方向を�
 - **Live Scene Preview**: ON にすると、実際の Scene ビュー上のオブジェクトもプレビュー時間に合わせて動かして確認できます。
 - **3D 視点回転**: プレビュー領域内で左マウスドラッグすると、視点を自由に回転できます。
 - **Preview Time スライダー / Reset t=0**: 任意の時刻での波の形や初期位置（`t=0`）を細かく確認できます。
+
+![Inspector 下部・簡易ビューア](./images/inspector_mini_viewer.png)
+*Inspector 下部：`Scale Wave`、`Scene View Visualization`、`Phase & Trajectory Mini Viewer`*
+
+### 3.3 Inspector の調整項目リファレンス
+
+| セクション | パラメータ | 説明 |
+| :--- | :--- | :--- |
+| **Group Layout & Generation** | `Layout Mode` | 配置パターン（`Grid` / `Line` / `Circle`） |
+| | `Count X` / `Count Z` | X方向・Z方向の生成個数 |
+| | `Spacing` | 各要素の間隔（`Y` に値を入れると階段状の段差になる） |
+| | `Circle Radius` | `Circle` モード時の配置半径 |
+| | `Target Prefab` / `Primitive Type` | 生成するプレハブ（未指定時はプリミティブ形状を使用） |
+| | `Child Scale` / `Child Material` | 子オブジェクトのスケール・マテリアル |
+| | `Add Kinematic Rigidbody` | `isKinematic = true` & `ContinuousDynamic` を自動付与 |
+| **Global Timing & Phase Shift** | `Speed` | 全体のアニメーション速度（`-5`〜`5`、負値で逆再生） |
+| | `Base Phase Deg` | グループ全体の基準位相（度数法） |
+| | `Phase Step X / Z Deg` | X・Z 方向のインデックスごとにずらす位相差（度数法） |
+| **Position Wave** | `Apply Position` | 座標アニメーションの有効化 |
+| | `Pos Amplitude` / `Pos Frequency` | 各軸の振幅・周波数比 |
+| | `Pos Axis Phase Deg` | 軸ごとの位相差（例：`(0, 90, 0)` で円/螺旋運動） |
+| **Rotation Wave** | `Apply Rotation` | 回転アニメーションの有効化 |
+| | `Rot Amplitude` / `Rot Frequency` | サイン波回転時の振幅（度）・周波数比 |
+| | `Continuous Spin` / `Spin Speed Deg Per Sec` | ブレード等の一方向連続回転モードと角速度（度/秒） |
+| **Scale Wave** | `Apply Scale` | スケールアニメーションの有効化 |
+| | `Scale Amplitude` / `Scale Frequency` | 各軸の拡縮振幅・周波数比 |
+| **Scene View Visualization** | `Show Scene Gizmos` / `Gizmo Color` | SceneView での軌道・連鎖ライン表示の ON/OFF と色 |
+
+> **Note（Unity Editor 画面の確認方法）:** Unity Editor 上部のメニューから **Tools → GP11 → Open Wave Sample Scene** を実行すると `GP11_WaveSample.unity` が開き、`Sample_WaveFloor` が選択された状態で Inspector の調整項目と簡易ビューアを確認できます。
 
 ---
 
@@ -110,6 +147,9 @@ Inspector 下部に、各メンバーの位置・位相ズレ・回転方向を�
 X 軸と Y 軸の両方に振幅を設定し、`Pos Axis Phase Deg` を `(0, 90, 0)`（位相差 90°）にすることで各要素が円運動を行い、さらに `Phase Step X` を加えることで 3D の螺旋（DNA らせん状）の動きになります。
 
 ![螺旋ウェーブの例](./images/example_helix_wave.png)
+
+![Helix Wave プリセット適用時の Editor 画面](./images/editor_preset_helix.png)
+*`Helix Wave (3D Lissajous)` プリセット適用時の SceneView ギズモと Mini Viewer の表示例*
 
 | 主な設定項目 | 値 |
 | :--- | :--- |

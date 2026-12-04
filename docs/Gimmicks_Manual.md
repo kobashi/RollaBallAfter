@@ -2,6 +2,8 @@
 
 本ドキュメントは、Primitive（`Cube` / `Cylinder` / `Sphere`）の組み合わせ・物理マテリアル・スクリプト・シンセ合成サウンドで構成された **11種類のマーブルマッドネス系ギミック** について、利用方法・設定値・実装上の技術ポイント、および **GitHub からスクリプトや素材を取得して自作ステージへ組み込む手順** をまとめた教材マニュアルです。
 
+> **関連資料:** 制作過程の指示と修正履歴・不具合原因のまとめは [ギミック集 制作プロセス記録](./Gimmicks_Development_Log.md) を参照してください。
+
 ![ギミックショーケース全体](./images/gimmicks/gimmick_overview.png)
 *サンプルシーン（`Assets/Scenes/GimmickShowcase.unity`）の全体像*
 

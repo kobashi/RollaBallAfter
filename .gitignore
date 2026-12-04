@@ -28,3 +28,8 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Excluded packages & TMP assets
+/Packages/
+/Assets/TextMesh Pro/
+/Assets/TextMesh Pro.meta

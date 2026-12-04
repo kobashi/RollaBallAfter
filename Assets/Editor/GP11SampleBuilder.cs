@@ -192,4 +192,12 @@ public static class GP11SampleBuilder
         File.WriteAllBytes(filePath, bytes);
         Debug.Log("Saved screenshot: " + filePath);
     }
+
+    [MenuItem("Tools/GP11/Open Wave Sample Scene")]
+    public static void OpenWaveSampleMenu()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/GP11_WaveSample.unity", OpenSceneMode.Single);
+        GameObject floor = GameObject.Find("Sample_WaveFloor");
+        if (floor != null) Selection.activeGameObject = floor;
+    }
 }

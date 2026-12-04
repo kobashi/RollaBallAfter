@@ -10,6 +10,10 @@ Roll a Ball チュートリアル（GP08〜GP10）の発展内容と、**GP11 �
   - 複数オブジェクトの自動配置（`Grid` / `Line` / `Circle`）と位相ずらし（`Phase Shift`）
   - Inspector エディタ拡張によるプリセット（波打つ床・動く階段・連鎖回転ブレード・3D螺旋ウェーブ）とリアルタイム簡易ビューア
   - Unity スクリーンショット付きの利用例とパラメータ設定一覧
+- **[マーブルマッドネス系ギミック集 利用・実装マニュアル](./docs/Gimmicks_Manual.md)**
+  - Primitive 組み合わせによる 11 種のギミック Prefab（加速・スリップ・吸着・トランポリン・開閉ドア・スイーパー・移動床・コンベア）
+  - 物理マテリアル設計・3D 作用連動シンセサウンド・各ギミックの設定値と実装ポイント解説
+  - GitHub から取得して自作ステージへ組み込む手順
 
 ## 主なスクリプト
 
@@ -17,3 +21,6 @@ Roll a Ball チュートリアル（GP08〜GP10）の発展内容と、**GP11 �
 - [`Assets/Scripts/WaveGroupAnimator.cs`](./Assets/Scripts/WaveGroupAnimator.cs) — 複数オブジェクト配置・グループ化・連鎖アニメーション
 - [`Assets/Editor/WaveGroupAnimatorEditor.cs`](./Assets/Editor/WaveGroupAnimatorEditor.cs) — Inspector 簡易ビューア＆プリセット機能
 - [`Assets/Editor/GP11SampleBuilder.cs`](./Assets/Editor/GP11SampleBuilder.cs) — サンプルシーン生成＆マニュアル用スクリーンショット撮影ツール
+- [`Assets/Scripts/Gimmicks/`](./Assets/Scripts/Gimmicks) — マーブル系ギミック ランタイムスクリプト＆3Dサウンド制御
+- [`Assets/Editor/MarbleGimmickBuilder.cs`](./Assets/Editor/MarbleGimmickBuilder.cs) — ギミック Prefab・サンプルシーン生成＆スクショ撮影ツール
+- [`Assets/Editor/GimmickAudioSynthesizer.cs`](./Assets/Editor/GimmickAudioSynthesizer.cs) — ギミック用シンセ WAV 音源合成ツール

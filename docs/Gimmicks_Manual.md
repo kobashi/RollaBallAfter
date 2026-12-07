@@ -12,7 +12,7 @@
 ## 目次
 1. [ファイル構成](#1-ファイル構成)
 2. [GitHub から取得して自作ステージに組み込む手順](#2-github-から取得して自作ステージに組み込む手順)
-3. [共通システム解説（物理マテリアル・3D作用連動サウンド）](#3-共通システム解説物理マテリアル3d作用連動サウンド)
+3. [共通システム解説（物理マテリアル・アダプティブ音響・アニメーション）](#3-共通システム解説物理マテリアルアダプティブ音響アニメーション)
 4. [各ギミックの設定値と実装ポイント（全11種）](#4-各ギミックの設定値と実装ポイント全11種)
    - [4.1 加速装置（SpeedBooster）](#41-加速装置speedbooster)
    - [4.2 スリップゾーン（SlipZone）](#42-スリップゾーンslipzone)
@@ -90,7 +90,7 @@
 
 ---
 
-## 3. 共通システム解説（物理マテリアル・3D作用連動サウンド）
+## 3. 共通システム解説（物理マテリアル・アダプティブ音響・アニメーション）
 
 ### 3.1 物理マテリアル（PhysicsMaterial）と「比較キューブ」の仕組み
 Unity の物理エンジン（PhysX）では、2つのオブジェクトが接触した際の摩擦・反発は **双方の `PhysicsMaterial` の組み合わせ（Combine モード）** で決まります。
@@ -128,6 +128,36 @@ Unity の物理エンジン（PhysX）では、2つのオブジェクトが接�
 | `Rolloff Mode` | `Linear` | `Logarithmic` は `maxDistance` 外でも音量が `min/max` でクランプされ無音になりません。距離外で完全に消すには `Linear` を使用します。 |
 | `Min Distance` | `12` | この距離以内では最大音量で再生されます（俯瞰カメラとプレイヤーの距離約 14m を基準に設定）。 |
 | `Max Distance` | `28` | この距離を超えると音量が `0` になります。 |
+
+**各ギミックのアダプティブ／ダイナミックオーディオ対応一覧:**
+
+| ギミック | 作動音・状態連動（`Audio_Operating`） | ボールへの作用による音色変化（`Audio_Interaction` / `Audio_Event`） |
+| :--- | :--- | :--- |
+| **SpeedBooster** | 待機ハムを再生し、加速中はエネルギー音へ遷移 | 通過速度 `activeBoostEnergy` に応じてピッチ（`0.9→1.65`）とカットオフ（`950→9500Hz`）が開放。突入チャープ音も突入速度に応じて高く明るく変化。 |
+| **SlipZone** | 氷の環境シマー音を常時再生 | ゾーン内の最大水平速度 `peakFrameSpeed` に比例して氷擦れ音の音量・ピッチ（`0.75→1.75`）・カットオフ（`800→11000Hz`）が変化（停止すると無音）。 |
+| **StickyTrap / StickyZone** | 重くこもった低い待機ドローン（`550〜650Hz`） | 吸着中に脱出しようと動いた速度（抵抗）に応じてカットオフと高いレゾナンス Q（最大 `3.6〜3.8`）が開き唸りが強まる。脱出時は脱出速度に応じたポップ音を再生。 |
+| **Trampoline** | 待機無音（イベント特化） | 跳躍で与えた速度変化と元の上下速度（`deltaV + |alongUp|`）から衝撃度を算出し、バウンス音のピッチ（`0.85→1.45`）とカットオフ（`2500→15000Hz`）を変調。 |
+| **SlidingDoor** | 移動中（`motionSpeed > 0.01f`）のみ駆動モーター音を鳴らし、開度 `openProgress` に応じてピッチ上昇。両端到達時に開閉でピッチを変えたラッチ音を再生 | 閉じたドア等に衝突した際、相対衝突速度に応じた音量・ピッチ・カットオフで金属打撃音を再生。 |
+| **SpinningSweeper** | 回転速度 `angularSpeedDeg` に応じて風切り音のピッチ（`0.65→1.6`）とカットオフを変調 | ボールを弾き飛ばした瞬間の相対衝突速度に応じてバンパー打撃音のピッチ・フィルター・音量を変化。 |
+| **MovingPlatform** | 1物理ステップ間の変位から現在速度を求め、サーボ音を変調（折り返し減速で静かになる） | 動作速度の変化がそのまま音の高さ・明るさに反映。 |
+| **StickyMovingPlatform** | スロープ前の停車・減速時はサーボ音が静まり、加速時に立ち上がる | 乗降時にボール速度に応じたロック／解除音を再生。乗車中はプラットフォームとの相対速度差（吸着負荷 `maxRelSpeed`）に応じて電磁ホールド音のピッチとレゾナンス Q を変調。 |
+| **ConveyorBelt / RollerConveyor** | `beltSpeed` に応じた走行音（スラット用／ローラー用で音源を分離） | ベルト速度とボール速度の差 `|beltSpeed - currentAlong|`（搬送摩擦負荷）が大きいほど、噛み合い音の音量・ピッチ・カットオフが上昇。 |
+| **比較用キューブ (`DynamicImpactAudio`)** | 単発衝突音 | 微小接触（相対速度 `0.6` 未満）を除外しつつ、衝突相対速度に応じて打撃音の音量・ピッチ（`0.75→1.45`）・カットオフ（`900→11000Hz`）を変調。 |
+
+---
+
+### 3.3 ギミックのアニメーション制御と設定一覧
+本ギミック集では、外部の `.anim` / `.controller` アセット（`Animator`）に頼らず、**スクリプトによるリアルタイム補間（`Update`）と物理ステップ移動（`FixedUpdate`）** でアニメーションを制御しています。これにより、Prefab 単体で完結しつつ Inspector 上から速度・距離・イージングを即座に調整できます。
+
+| ギミック | アニメーションの種類 | 設定パラメータ（初期値） | 実装方式・動きの特徴 |
+| :--- | :--- | :--- | :--- |
+| **Trampoline** | パッドの沈み込み＆バネ復帰 | `padVisual` (`BouncePad`), `compressAmount` (`0.2`), `recoverSpeed` (`8`) | 跳躍時に `currentCompress` をセットし、`Update` で `Mathf.Lerp` により元のローカル高さへ減衰復帰。 |
+| **SlidingDoor** | 左右パネルのスライド開閉 | `leftDoor`, `rightDoor`, `slideDistance` (`1.6`), `moveSpeed` (`4`), `openDuration` (`2.5`), `closedDuration` (`2.0`), `phaseOffset` (`0`) | `Mathf.MoveTowards` で進捗（`0〜1`）を進め、`Mathf.SmoothStep` イージングで発進・停止を滑らかに制御。 |
+| **ConveyorBelt** | 24枚スラットのキャタピラ周回 | `beltSlats` (24枚), `beltLength` (`6.6`), `beltCenterY` (`0.22`), `beltRadius` (`0.23`), `beltSpeed` (`6`) | `ApplySlatPose` により、上面直線→前方ドラム半円→下面直線→後方ドラム半円の軌道上を周回移動。 |
+| **RollerConveyor** | ローラー群の連続回転 | `rollers` (7本), `rollerRadius` (`0.12`), `rollerSpinMultiplier` (`0.5`), `beltSpeed` (`6`) | `beltSpeed` と半径から回転角速度を算出し、`rollerSpinMultiplier` で回転速度を調整（`0.5` で半減）。 |
+| **SpinningSweeper** | ハンマーバーの物理連続回転 | `angularSpeedDeg` (`120`), `localAxis` (`(0, 1, 0)`) | `FixedUpdate` で `Rigidbody.MoveRotation` を使い、物理エンジンに回転速度を正しく認識させて衝突反発を生成。 |
+| **MovingPlatform** | コサイン波による往復移動 | `moveOffset` (`(0, 3, 0)`), `cycleDuration` (`4`), `phaseOffset` (`0`) | `0.5 - 0.5 * cos(2πt)` により折り返し端で速度が 0 になり、`Rigidbody.MovePosition` で移動。 |
+| **StickyMovingPlatform** | スロープ近接減速＋停車待機付き往復 | `moveOffset` (`(4.5, 0, 0)`), `cycleDuration` (`4`), `startDwellDuration` (`1.2`), `startSlowPower` (`2.0`), `phaseOffset` (`0`) | スロープ側で `startDwellDuration` 秒停止し、`Mathf.Pow(baseWave, startSlowPower)` のべき乗イージングで手前をゆっくり通過。 |
 
 ---
 

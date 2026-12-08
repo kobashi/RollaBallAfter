@@ -1,0 +1,537 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8105550722229020770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4762403776839139786}
+  - component: {fileID: 2777589579278830474}
+  m_Layer: 0
+  m_Name: MovingHeadGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4762403776839139786
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8105550722229020770}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1152575897841129918}
+  - {fileID: 2149333787441092561}
+  - {fileID: 1330269454701107468}
+  - {fileID: 2204713206623071991}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2777589579278830474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8105550722229020770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: badb11cebf8ebbe49b74e59a7551ccdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.Lighting.StageLightGroup
+  autoCollectChildFixtures: 1
+  fixtures:
+  - {fileID: 8001959079343530503}
+  - {fileID: 9016656703473527912}
+  - {fileID: 8251860929638556341}
+  - {fileID: 9109330914972112206}
+  groupLightEnabled: 1
+  groupGodRayEnabled: 1
+  groupGodRayIntensity: 0.8
+  groupGodRaySoftDepthFade: 1.8
+  groupGodRayEdgeSoftness: 3.2
+  groupGodRayLengthFade: 2
+  overridePattern: 1
+  groupPattern: 4
+  groupPatternSpeed: 1.2
+  patternPhaseStep: 45
+  overrideColor: 0
+  groupBaseColor: {r: 0.2, g: 0.85, b: 1, a: 1}
+  hueStepPerFixture: 0.15
+  overrideMovingHead: 1
+  groupMovingMode: 1
+  groupMoveSpeed: 0.7
+  panAmplitude: 45
+  tiltAmplitude: 20
+  tiltCenter: 35
+  movePhaseStep: 45
+  groupTrackTarget: {fileID: 0}
+--- !u!1001 &4760919167874040476
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4762403776839139786}
+    m_Modifications:
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9238795
+      objectReference: {fileID: 0}
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.38268346
+      objectReference: {fileID: 0}
+    - target: {fileID: 1939110441687678821, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Name
+      value: MovingHead_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.90944624
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.41582164
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: pattern
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: moveSpeed
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternSpeed
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: movePhaseOffset
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternPhaseOffset
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.b
+      value: 0.14999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.r
+      value: 0.575
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+--- !u!4 &1330269454701107468 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 4760919167874040476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8251860929638556341 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 4760919167874040476}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e943cdad9dabf044ab6c84cc202dd3a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.Lighting.StageLightFixture
+--- !u!1001 &5600165072037203009
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4762403776839139786}
+    m_Modifications:
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.96169394
+      objectReference: {fileID: 0}
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.27412543
+      objectReference: {fileID: 0}
+    - target: {fileID: 1939110441687678821, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Name
+      value: MovingHead_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.89306694
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.44992378
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: pattern
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: moveSpeed
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternSpeed
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: movePhaseOffset
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternPhaseOffset
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.b
+      value: 0.14999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.g
+      value: 0.7875
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+--- !u!4 &2149333787441092561 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 5600165072037203009}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9016656703473527912 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 5600165072037203009}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e943cdad9dabf044ab6c84cc202dd3a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.Lighting.StageLightFixture
+--- !u!1001 &5691574926760834407
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4762403776839139786}
+    m_Modifications:
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.96169394
+      objectReference: {fileID: 0}
+    - target: {fileID: 680857553191837335, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.27412543
+      objectReference: {fileID: 0}
+    - target: {fileID: 1939110441687678821, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Name
+      value: MovingHead_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.931521
+      objectReference: {fileID: 0}
+    - target: {fileID: 2354275806412352210, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.36368755
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: pattern
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: moveSpeed
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternSpeed
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: movePhaseOffset
+      value: 135
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternPhaseOffset
+      value: 135
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.b
+      value: 0.36249998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.r
+      value: 0.14999998
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+--- !u!4 &2204713206623071991 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 5691574926760834407}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9109330914972112206 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 5691574926760834407}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e943cdad9dabf044ab6c84cc202dd3a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.Lighting.StageLightFixture
+--- !u!1001 &6889093918643143214
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4762403776839139786}
+    m_Modifications:
+    - target: {fileID: 1939110441687678821, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Name
+      value: MovingHead_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: pattern
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: moveSpeed
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: patternSpeed
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.b
+      value: 0.14999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.g
+      value: 0.14999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746422599391142020, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+--- !u!4 &1152575897841129918 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5792825146288380816, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 6889093918643143214}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8001959079343530503 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3501074862284005417, guid: c56b5fbb571f673409520b8eda065b08, type: 3}
+  m_PrefabInstance: {fileID: 6889093918643143214}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e943cdad9dabf044ab6c84cc202dd3a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.Lighting.StageLightFixture

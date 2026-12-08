@@ -520,6 +520,8 @@ GameObject:
   - component: {fileID: 3035360321493481374}
   - component: {fileID: 7836361594757657622}
   - component: {fileID: 6296532120665085999}
+  - component: {fileID: 3243576489273083993}
+  - component: {fileID: 3898880160543170015}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -644,7 +646,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
 --- !u!114 &7836361594757657622
@@ -690,9 +692,167 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 10
+  enableSmoothInterpolation: 1
+  jumpEnable: 1
+  jumpMode: 2
+  jumpPower: 6.5
+  jumpCooldown: 0.5
+  maxAirJumps: 0
+  groundCheckDistance: 0.65
+  groundCheckRadius: 0.35
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  drawGroundCheckGizmo: 1
+  jumpAudioSource: {fileID: 3243576489273083993}
+  jumpClip: {fileID: 8300000, guid: 75f1007594e6d9149a5cbf7c09a9dfd8, type: 3}
+  landClip: {fileID: 8300000, guid: 967e939dc17abea4792447a3a269bc03, type: 3}
+  heavyLandClip: {fileID: 8300000, guid: 5b8381139cc60c24498bd3ec0d8e70e2, type: 3}
+  jumpVolume: 0.85
+  landVolume: 0.9
+  landMinVelocity: 2
+  heavyLandVelocity: 7.5
+  landMaxVelocity: 16
+  landSurfaceMinNormalY: 0.5
+  landSoundCooldown: 0.08
+  landMinPitch: 0.82
+  landMaxPitch: 1.28
+  landMinCutoff: 900
+  landMaxCutoff: 16000
+  vfxController: {fileID: 3898880160543170015}
   item_count: 12
   countText: {fileID: 5608944626662547306}
   winTextObject: {fileID: 8165966337296345225}
+--- !u!82 &3243576489273083993
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7975030399056414384}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 0a3d3d9a814b43a47aeeb8d8c3035ac9, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &3898880160543170015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7975030399056414384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8995c750405151d49b80110cc49ccbff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollaBallAfter.VFX.PlayerVFXController
+  jumpThrusterParticles: {fileID: 0}
+  jumpThrusterPrefab: {fileID: 1861516561678548357, guid: 0c1e2a22519b0ee459264701770d6b47, type: 3}
+  particleCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundJumpParticleCount: 36
+  airJumpParticleCount: 48
+  thrusterSpawnOffsetY: -0.45
+  groundJumpColor: {r: 0.35, g: 0.9, b: 1, a: 1}
+  airJumpColor: {r: 1, g: 0.72, b: 0.25, a: 1}
+  particleBounce: 0.45
+  particleDampen: 0.25
+  landingRipplePrefab: {fileID: 4237961458124480216, guid: f63a1a0ef8bf3794aa4837978eb0d23a, type: 3}
+  rippleFallbackMaterial: {fileID: 2100000, guid: d1b68c9f27fe0dc4395f3252032df637, type: 2}
+  minRippleRadius: 1.6
+  maxRippleRadius: 6.2
+  minRippleDuration: 0.42
+  maxRippleDuration: 0.88
+  surfaceOffset: 0.03
+  lightLandColor: {r: 0.3, g: 0.9, b: 1, a: 1}
+  heavyLandColor: {r: 1, g: 0.55, b: 0.15, a: 1}
 --- !u!1 &8165966337296345225
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,7 +870,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2611840981986386346
 RectTransform:
   m_ObjectHideFlags: 0

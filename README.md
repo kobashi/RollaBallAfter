@@ -20,6 +20,7 @@ Roll a Ball チュートリアル（GP08〜GP10）の発展内容と、**GP11 �
 - **[GP12・GP13 発展機能 利用・組み込みマニュアル](./docs/GP12_13_Manual.md)**
   - Player ジャンプ拡張（衝突速度連動SE・地面干渉噴射パーティクル・着地リップルVFX）・Cinemachine 3 カメラリグ（5視点・4追随方式・Deoccluder障害物回避）・隠し階段＆振り子・MovingHead照明（GodRay深度フェード）・レイマーチング無限空間背景
   - 既存の Roll a Ball プロジェクトへの組み込み手順書（Prefab 導入／ビルダー一括生成／単体導入ガイド）
+  - 🎬 **[音声付きプレイ解説動画（MP4）](./docs/videos/gp12_13_demo.mp4)**（日本語テロップ＋効果音・実機デモ収録）
 - **[GP12・GP13 機能拡張 制作プロセス記録（開発の流れと改善履歴）](./docs/GP12_13_Development_Log.md)**
   - Phase 1〜8 の開発経緯と課題解決記録（`CinemachineDeoccluder` 自己衝突回避・`Rigidbody.Interpolate` による震え抑制・URP 深度ソフトフェード・レイマーチング密度調整・衝突速度連動Audio＆VFX等）
 - **[自作ゲームへの組み込みガイド（モジュール別レシピ ＆ FAQ）](./docs/CustomGame_Integration_Guide.md)**
@@ -41,3 +42,6 @@ Roll a Ball チュートリアル（GP08〜GP10）の発展内容と、**GP11 �
 - [`Assets/Editor/GimmickAudioSynthesizer.cs`](./Assets/Editor/GimmickAudioSynthesizer.cs) — ギミック用シンセ WAV 音源合成ツール
 - [`Assets/Editor/PlayerAudioSynthesizer.cs`](./Assets/Editor/PlayerAudioSynthesizer.cs) — Player ジャンプ・通常着地・強着地用シンセ WAV 音源合成ツール
 - [`Assets/Editor/GP12_13ShowcaseBuilder.cs`](./Assets/Editor/GP12_13ShowcaseBuilder.cs) — GP12・GP13 Prefab・ショーケースシーン生成＆マニュアル用スクショ撮影ツール
+- [`Assets/Scripts/Demo/GP12_13DemoDirector.cs`](./Assets/Scripts/Demo/GP12_13DemoDirector.cs) — 解説テロップ付き自動プレイデモ進行ディレクター
+- [`Assets/Scripts/Demo/GP12_13AudioTap.cs`](./Assets/Scripts/Demo/GP12_13AudioTap.cs) — 録画用の出力ミキシング音声キャプチャタップ
+- [`Assets/Editor/GP12_13VideoRecorder.cs`](./Assets/Editor/GP12_13VideoRecorder.cs) — Unity Editor 内蔵 `MediaEncoder` による音声付きプレイ解説動画（MP4）自動録画ツール

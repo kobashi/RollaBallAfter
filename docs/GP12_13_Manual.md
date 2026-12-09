@@ -23,7 +23,8 @@
    - [3.4 ステージ照明装置・MovingHead・GodRay](#34-ステージ照明装置movingheadgodray)
    - [3.5 背景空間演出：レイマーチング無限空間](#35-背景空間演出レイマーチング無限空間)
    - [3.6 ジャンプ噴射パーティクル ＆ 着地リップル VFX（VFX 解説）](#36-ジャンプ噴射パーティクル--着地リップル-vfxvfx-解説)
-4. [サンプルシーン実行時の操作キー一覧](#4-サンプルシーン実行時の操作キー一覧)
+4. [プレイ解説動画（音声付き MP4）](#4-プレイ解説動画音声付き-mp4)
+5. [サンプルシーン実行時の操作キー一覧](#5-サンプルシーン実行時の操作キー一覧)
 
 ---
 
@@ -41,6 +42,7 @@
 | **シェーダー** | [`Assets/Shaders/`](../Assets/Shaders) | `VolumetricGodRay.shader`, `RaymarchingInfiniteSpace.shader`, `JumpThrusterParticle.shader`, `LandingRippleVFX.shader` |
 | **Prefab** | `Assets/Prefabs/Camera/`・`Gimmicks/`・`Lighting/`・`VFX/` | `CinemachineCameraRig`, `HiddenStairs`, `PendulumGimmick`, `MovingHeadLight`, `MovingHeadGroup`, `JumpThrusterVFX`, `LandingRippleVFX` |
 | **自動生成ビルダー** | [`Assets/Editor/GP12_13ShowcaseBuilder.cs`](../Assets/Editor/GP12_13ShowcaseBuilder.cs) | Prefab・マテリアル・メッシュ・サンプルシーン・スクショ一括生成 |
+| **自動デモ＆録画** | [`GP12_13DemoDirector.cs`](../Assets/Scripts/Demo/GP12_13DemoDirector.cs) / [`GP12_13AudioTap.cs`](../Assets/Scripts/Demo/GP12_13AudioTap.cs) / [`GP12_13VideoRecorder.cs`](../Assets/Editor/GP12_13VideoRecorder.cs) | 解説テロップ付き自動デモ再生＆Unity Editor 内蔵 `MediaEncoder` による音声付き MP4 録画 |
 | **Player 効果音生成** | [`Assets/Editor/PlayerAudioSynthesizer.cs`](../Assets/Editor/PlayerAudioSynthesizer.cs) | ジャンプ音・通常着地音・強着地音（WAV 3種）の合成と自動設定 |
 | **Player 効果音素材** | `Assets/Sounds/player_*.wav` | `player_jump_se.wav`, `player_land_se.wav`, `player_land_heavy_se.wav` |
 | **サンプルシーン** | `Assets/Scenes/GP12_13_StageShowcase.unity` | 全機能を組み込んだ動作確認用ステージ |
@@ -290,7 +292,30 @@ flowchart LR
 
 ---
 
-## 4. サンプルシーン実行時の操作キー一覧
+## 4. プレイ解説動画（音声付き MP4）
+
+ジャンプ音・衝突速度別の着地音・地面に跳ね返るパーティクル・Cinemachine カメラ切替・照明・レイマーチング背景の動きを、**音声と日本語解説テロップ付きの実機プレイ動画** として確認できます。
+
+* **動画ファイル**: [`docs/videos/gp12_13_demo.mp4`](./videos/gp12_13_demo.mp4)（`1280×720` / 30fps / 音声付き MP4）
+
+### 動画チャプター構成（約 29 秒）
+| チャプター | 内容 |
+| :--- | :--- |
+| **Chapter 1** | ジャンプ噴射パーティクル（地面物理干渉）＆ 衝突速度連動 着地SE・リップルVFX（通常着地 vs 2段ジャンプ強着地） |
+| **Chapter 2** | Cinemachine 3 カメラ視点切り替え（2番 TopDown → 1番 Standard → 3番 Side → 4番 WideChase → 5番 FPSフォロー） |
+| **Chapter 3** | 屋根（`CameraTestRoof`）＆ 洞窟（`CameraTestCave`）での障害物回避（`CinemachineDeoccluder`） |
+| **Chapter 4** | 振り子・隠し階段ギミック ＆ 深度ソフトフェード付き GodRay を放つ MovingHead 照明群 |
+| **Chapter 5** | レイマーチング無限空間背景 4 パターン切り替え（`7` / `8` / `9` / `0` キー） |
+
+### Unity Editor から動画を再録画する手順
+本リポジトリでは Unity Editor 標準内蔵の **`UnityEditor.Media.MediaEncoder`**（追加パッケージ不要）と音声タップ（`GP12_13AudioTap`）を用いて、自動デモ再生をそのまま音声付き MP4 として収録できます。
+1. Unity Editor 上部メニューから **`Tools > RollaBallAfter > Record GP12-13 Audio-Video Demo (MP4)`** をクリックします。
+2. 自動で `GP12_13_StageShowcase.unity` が開いて Play モードに入り、`GP12_13DemoDirector` の実演を音声付きで録画します。
+3. 再生終了と同時に自動で Play モードが停止し、`docs/videos/gp12_13_demo.mp4` が書き出されます。
+
+---
+
+## 5. サンプルシーン実行時の操作キー一覧
 
 | キー・入力 | 動作 | 備考 |
 | :--- | :--- | :--- |

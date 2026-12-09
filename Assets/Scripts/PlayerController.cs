@@ -137,6 +137,12 @@ public class PlayerController : MonoBehaviour
         movementY = movementVector.y;
     }
 
+    public void SetExternalMovement(float x, float y)
+    {
+        movementX = x;
+        movementY = y;
+    }
+
     void OnJump(InputValue value)
     {
         if (!value.isPressed) return;

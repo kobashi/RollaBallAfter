@@ -209,6 +209,11 @@ GP12 で扱う 3 段階のジャンプ制御を 1 つのスクリプトに統合
     * `KinematicSwing`: `Mathf.Sin` と `Rigidbody.MoveRotation` による安定した往復スイング（ボールに当たっても軌道が乱れにくい）。
     * `PhysicsHingeJoint`: `HingeJoint` の角度制限と `JointMotor` による物理ベースの振り子駆動。
 
+> [!WARNING]
+> **既知の課題・要改善事項（振り子アームとカメラ制御の干渉）**:
+> 現在の構成では、振り子のアーム（`Rod`）や支柱が `CinemachineDeoccluder` の障害物判定対象に含まれているため、カメラ位置によってはアームがカメラと干渉して手前寄せが発生し、振り子本体が見えにくくなる場合があります。
+> **今後の改善方針**: アーム・支柱を専用レイヤーに分離して `CinemachineDeoccluder` の `Collide Against`（衝突レイヤー）から除外する、またはカメラ接近時に半透明フェードさせるなどの対応が必要です。
+
 ---
 
 ### 3.4 ステージ照明装置・MovingHead・GodRay
@@ -298,14 +303,17 @@ flowchart LR
 
 * **動画ファイル**: [`docs/videos/gp12_13_demo.mp4`](./videos/gp12_13_demo.mp4)（`1280×720` / 30fps / 音声付き MP4）
 
-### 動画チャプター構成（約 29 秒）
+### 動画チャプター構成（約 2 分・1 分 58 秒／各機能の間と字幕閲覧時間を確保した丁寧版）
 | チャプター | 内容 |
 | :--- | :--- |
 | **Chapter 1** | ジャンプ噴射パーティクル（地面物理干渉）＆ 衝突速度連動 着地SE・リップルVFX（通常着地 vs 2段ジャンプ強着地） |
-| **Chapter 2** | Cinemachine 3 カメラ視点切り替え（2番 TopDown → 1番 Standard → 3番 Side → 4番 WideChase → 5番 FPSフォロー） |
-| **Chapter 3** | 屋根（`CameraTestRoof`）＆ 洞窟（`CameraTestCave`）での障害物回避（`CinemachineDeoccluder`） |
-| **Chapter 4** | 振り子・隠し階段ギミック ＆ 深度ソフトフェード付き GodRay を放つ MovingHead 照明群 |
-| **Chapter 5** | レイマーチング無限空間背景 4 パターン切り替え（`7` / `8` / `9` / `0` キー） |
+| **Chapter 2** | Cinemachine 3 カメラ 5 視点切り替え（2番 TopDown → 1番 Standard → 3番 Side → 4番 WideChase → 5番 FPSフォローを1視点ずつ解説） |
+| **Chapter 3** | 障害物回避を 3 パターン個別に実演（3-1 低い屋根 `CameraTestRoof` → 3-2 遮蔽壁 `CameraObstacleWall` → 3-3 洞窟トンネル `CameraTestCave` 通過） |
+| **Chapter 4** | 振り子通過・隠し階段のせり出し〜ジャンプ登坂による上段ステージ移動 ＆ 深度ソフトフェード付き GodRay を放つ MovingHead 照明群 |
+| **Chapter 5** | レイマーチング無限空間背景 4 パターン切り替え（`7` / `8` / `9` / `0` キーを1つずつ紹介） |
+
+> [!NOTE]
+> 動画内 Chapter 4-1 の振り子紹介シーンでは、上記の既知の課題により振り子のアームがカメラ制御（`CinemachineDeoccluder`）と干渉して見えにくくなっている箇所があります（要改善項目として記録済み）。
 
 ### Unity Editor から動画を再録画する手順
 本リポジトリでは Unity Editor 標準内蔵の **`UnityEditor.Media.MediaEncoder`**（追加パッケージ不要）と音声タップ（`GP12_13AudioTap`）を用いて、自動デモ再生をそのまま音声付き MP4 として収録できます。

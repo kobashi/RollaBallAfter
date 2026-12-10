@@ -140,6 +140,13 @@ flowchart TD
   - **メニュー一本化**:
     - `PlayerAudioSynthesizer.cs` の重複メニュー `Setup Player Jump & Land Audio` を削除し、**`Tools > RollaBallAfter > Setup Player Jump & Land Audio & VFX`** に一本化しました。
 
+### Phase 9：音声付きプレイ解説動画（MP4）の自動収録・改善と残課題
+* **音声付き解説動画の実装（Unity Editor 内蔵 `MediaEncoder`）**:
+  - ネットワーク制約により `com.unity.recorder` が導入できない環境でも収録できるよう、Unity 標準の `UnityEditor.Media.MediaEncoder` と `GP12_13AudioTap`（`OnAudioFilterRead`）を組み合わせた音声付き MP4 自動収録ツール（`GP12_13VideoRecorder.cs`）を構築しました。
+  - 初回録画で発生した「進行が早すぎる」「途中で落下する」課題に対し、`GP12_13DemoDirector.cs` を `WaitForFixedUpdate` ベースの PD 速度制御・速度クランプ・実時間フレーム同期・バックグラウンド 30fps 固定に対応させ、屋根・遮蔽壁・洞窟トンネルの個別回避実演、隠し階段のジャンプ登坂（`UpperPlatform` 到達）、字幕閲覧時間と機能間の「間」を確保した **約 1 分 58 秒（落下 0 回）** の解説動画（`docs/videos/gp12_13_demo.mp4`）として改善・確定しました。
+* **要改善事項（既知の課題）**:
+  - **振り子アームとカメラ制御の干渉**: 振り子ギミック（`PendulumGimmick`）のアーム（`Rod`）および支柱が `CinemachineDeoccluder` の衝突判定に引っかかり、カメラが寄ったり視界が遮られて振り子本体が見えにくくなる現象が確認されました。アーム・支柱のレイヤー分離（`Collide Against` 除外設定）や近接時フェード処理による改善が今後の課題です。
+
 ---
 
 ## 本開発で得られた技術的知見まとめ

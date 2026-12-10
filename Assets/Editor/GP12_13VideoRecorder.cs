@@ -23,6 +23,10 @@ namespace RollaBallAfter.Editor
         private static GP12_13AudioTap activeAudioTap;
         private static ushort audioChannels = 2;
         private static bool isDisposing;
+        private static bool prevRunInBackground;
+        private static bool hasSavedRunInBackground;
+        private static int prevTargetFrameRate;
+        private static bool hasSavedTargetFrameRate;
 
         static GP12_13VideoRecorder()
         {
@@ -108,6 +112,12 @@ namespace RollaBallAfter.Editor
             };
 
             isDisposing = false;
+            prevRunInBackground = Application.runInBackground;
+            hasSavedRunInBackground = true;
+            Application.runInBackground = true;
+            prevTargetFrameRate = Application.targetFrameRate;
+            hasSavedTargetFrameRate = true;
+            Application.targetFrameRate = 30;
             mediaEncoder = new MediaEncoder(outputPath, videoAttr, audioAttr);
 
             GameObject directorGo = new GameObject("GP12_13DemoDirector_Auto");
@@ -141,6 +151,7 @@ namespace RollaBallAfter.Editor
             };
 
             EditorApplication.update += MonitorDemoCompletion;
+            EditorApplication.QueuePlayerLoopUpdate();
             Debug.Log("[GP12_13VideoRecorder] Recording started (MediaEncoder) -> docs/videos/gp12_13_demo.mp4");
         }
 
@@ -157,6 +168,11 @@ namespace RollaBallAfter.Editor
                 StopRecordingCleanup();
                 EditorApplication.isPlaying = false;
                 Debug.Log("[GP12_13VideoRecorder] Saved audio-video demo MP4 to: docs/videos/gp12_13_demo.mp4");
+            }
+            else if (EditorApplication.isPlaying && activeDirector != null)
+            {
+                // Keep GameView / PlayerLoop pumping even when the Editor window is unfocused.
+                EditorApplication.QueuePlayerLoopUpdate();
             }
         }
 
@@ -193,6 +209,17 @@ namespace RollaBallAfter.Editor
             }
 
             activeDirector = null;
+
+            if (hasSavedRunInBackground)
+            {
+                Application.runInBackground = prevRunInBackground;
+                hasSavedRunInBackground = false;
+            }
+            if (hasSavedTargetFrameRate)
+            {
+                Application.targetFrameRate = prevTargetFrameRate;
+                hasSavedTargetFrameRate = false;
+            }
         }
     }
 }
